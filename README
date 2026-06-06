@@ -1,0 +1,26 @@
+# MedHallu Specialty Classifier & Embedding Pipeline
+
+## 📌 Sobre o Projeto
+Este repositório contém o desenvolvimento de um pipeline robusto de Processamento de Linguagem Natural (PLN) voltado para a área médica. O objetivo principal é processar dados clínicos textuais, extrair representações vetoriais de alta qualidade e aplicar uma camada de filtragem algorítmica para garantir a confiabilidade das classificações de especialidades médicas.
+
+O diferencial deste projeto está na arquitetura do pipeline, que estabelece um critério de corte rigoroso baseado na certeza estatística do modelo, retendo apenas dados de alta confiança para consumo em sistemas de backend.
+
+## ⚙️ Arquitetura do Pipeline de Dados
+
+O fluxo de execução do script está dividido em três etapas fundamentais:
+
+1. **Treinamento e Ajuste Fino (Fine-Tuning):** Utilização do modelo base `[Inserir o nome do modelo aqui, ex: BioBERT / PubMedBERT]` treinado inicialmente com o dataset de especialidades médicas `[Inserir o nome do dataset aqui]`.
+2. **Extração de Embeddings com MedHallu:** Processamento e conversão de textos clínicos em embeddings estruturados de alta dimensionalidade.
+3. **Filtragem por Limiar de Confiança (>80%):** Implementação de uma regra de negócio que analisa as predições do classificador e filtra o dataset, mantendo exclusivamente as amostras que atingiram uma acurácia/probabilidade superior a **80%**. As amostras que não cumprem este requisito são descartadas para evitar ruído e alucinações no sistema.
+
+## 🛠️ Tecnologias Utilizadas
+* **Linguagem Principal:** Python
+* **Processamento de Linguagem Natural:** [Inserir bibliotecas utilizadas, ex: Hugging Face Transformers, Sentence-Transformers, Scikit-Learn]
+* **Manipulação e Análise de Dados:** Pandas, NumPy
+* **Ambiente de Desenvolvimento:** Google Colab / Python Local
+
+## 📂 Como Executar o Projeto
+
+1. Clone o repositório:
+```bash
+git clone [https://github.com/TEU_USUARIO/medhallu-specialty-classifier.git](https://github.com/TEU_USUARIO/medhallu-specialty-classifier.git)
